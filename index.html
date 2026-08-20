@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi Edukasi Anti-Phishing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Decorative Blurs -->
+  <div class="blur-bg-1"></div>
+  <div class="blur-bg-2"></div>
+
+  <!-- Main Container -->
+  <main class="simulator-container">
+    
+    <!-- Smartphone Container -->
+    <div class="phone-mockup">
+      <div class="phone-speaker"></div>
+      <div class="phone-camera"></div>
+      
+      <!-- Phone Screen -->
+      <div class="phone-screen">
+        
+        <!-- Status Bar -->
+        <div class="phone-status-bar">
+          <span class="status-time">09:41</span>
+          <div class="status-icons">
+            <span>📶</span>
+            <span>🔋 98%</span>
+          </div>
+        </div>
+
+        <!-- Android Notifications Area (Incoming OTPs slide down here) -->
+        <div id="phone-notifications-area"></div>
+
+        <!-- SCREEN 4: HACKING TERMINAL SCREEN (Layar HP Teretas) -->
+        <div id="screen-hacking" class="screen-content">
+          <div class="hacker-terminal-phone">
+            <div class="terminal-header-phone">
+              <span class="terminal-dot red"></span>
+              <span class="terminal-title-phone">system_malware_process.bat</span>
+            </div>
+            <div id="terminal-body-phone" class="terminal-body-phone">
+              <!-- Logs will scroll here inside the phone screen! -->
+            </div>
+          </div>
+        </div>
+
+        <!-- SCREEN 1: HOME SCREEN (Beranda HP) -->
+        <div id="screen-home" class="screen-content active">
+          <!-- Live Time Widget -->
+          <div class="home-time-widget">
+            <span class="widget-time">09:41</span>
+            <span class="widget-date">Rabu, 22 Juli</span>
+          </div>
+
+          <!-- Apps Grid -->
+          <div class="apps-grid">
+            <!-- WhatsApp App -->
+            <button class="app-icon-wrapper" onclick="openApp('whatsapp')">
+              <div class="app-icon wa-app-icon">
+                <span class="app-logo-emoji">💬</span>
+                <span class="app-notification-badge">1</span>
+              </div>
+              <span class="app-name">WhatsApp</span>
+            </button>
+
+            <!-- Courier App -->
+            <button class="app-icon-wrapper" onclick="openApp('courier')">
+              <div class="app-icon courier-app-icon">
+                <span class="app-logo-emoji">📦</span>
+                <span class="app-notification-badge">1</span>
+              </div>
+              <span class="app-name">Lacak Paket</span>
+            </button>
+
+            <!-- Pure Phishing Link App -->
+            <button class="app-icon-wrapper" onclick="openApp('linkphish')">
+              <div class="app-icon browser-app-icon">
+                <span class="app-logo-emoji">🌐</span>
+                <span class="app-notification-badge">1</span>
+              </div>
+              <span class="app-name">Klaim Hadiah</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SCREEN 2: WHATSAPP APPLICATION -->
+        <div id="screen-whatsapp" class="screen-content">
+          <!-- WA Header -->
+          <div class="wa-header">
+            <div class="wa-profile" onclick="goHome()">
+              <span class="wa-back">←</span>
+              <div class="wa-avatar">🤵</div>
+              <div class="wa-user-info">
+                <span class="wa-name">Keluarga Besar (Undangan)</span>
+                <span class="wa-status">Online</span>
+              </div>
+            </div>
+            <div class="wa-actions">
+              <span>📞</span>
+              <span>⋮</span>
+            </div>
+          </div>
+
+          <!-- WA Chat Body -->
+          <div class="wa-chat-body">
+            <div class="wa-bubble-date">Hari Ini</div>
+
+            <div class="wa-bubble-incoming">
+              <p>Halo Bapak/Ibu/Saudara/i 🙏</p>
+              <p>Mohon kehadirannya di acara pernikahan putra-putri kami. Detail tempat dan jam pelaksanaan ada di dalam berkas undangan digital di bawah ini.</p>
+              <p>Silakan dibuka dan dipasang di HP nggih. Matur nuwun...</p>
+              <span class="wa-time">09:39</span>
+            </div>
+
+            <!-- Fake APK Attachment -->
+            <div class="wa-bubble-incoming apk-attachment">
+              <div class="apk-info">
+                <div class="apk-icon">📦</div>
+                <div class="apk-text-details">
+                  <span class="apk-filename">Undangan_Pernikahan_Digital.apk</span>
+                  <span class="apk-size">8.4 MB &bull; APK</span>
+                </div>
+              </div>
+              <!-- DANGEROUS BUTTON -->
+              <button id="btn-open-apk" class="apk-action-btn" onclick="triggerPhishingThreat(event, 'WhatsApp APK')">
+                Buka Undangan (.APK)
+              </button>
+            </div>
+
+            <div class="wa-bubble-incoming">
+              <p>Ditunggu kedatangannya ya Bu, Pak.</p>
+              <span class="wa-time">09:40</span>
+            </div>
+          </div>
+
+          <!-- WA Footer Input -->
+          <div class="wa-footer">
+            <div class="wa-input-box">
+              <span>😊</span>
+              <input type="text" placeholder="Ketik pesan..." disabled>
+              <span>📎</span>
+            </div>
+            <div class="wa-mic">🎙️</div>
+          </div>
+        </div>
+
+        <!-- SCREEN 3: COURIER TRACKING APPLICATION -->
+        <div id="screen-courier" class="screen-content">
+          <!-- Courier Header -->
+          <div class="courier-header">
+            <div class="courier-logo-section" onclick="goHome()">
+              <span class="courier-back">←</span>
+              <span class="courier-logo">🚀 KIRIMCEPAT</span>
+            </div>
+            <div class="courier-menu">☰</div>
+          </div>
+
+          <!-- Courier Body -->
+          <div class="courier-body">
+            <div class="courier-banner">
+              <h3>⚠️ PENGIRIMAN PAKET GAGAL!</h3>
+              <p>Paket Anda dengan nomor resi <strong>KC-9874102-ID</strong> tertahan di gudang karena alamat rumah tidak jelas/tidak lengkap.</p>
+            </div>
+
+            <div class="courier-details-card">
+              <h4>Detail Paket Anda</h4>
+              <div class="detail-row">
+                <span class="detail-label">Penerima:</span>
+                <span class="detail-value">Bpk/Ibu Pelanggan</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Pengirim:</span>
+                <span class="detail-value">Toko Online Abadi</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Status:</span>
+                <span class="detail-value text-warning">Alamat Tidak Ditemukan</span>
+              </div>
+            </div>
+
+            <div class="courier-action-card">
+              <p class="instruction-text">Segera pasang aplikasi resmi pelacakan kami untuk melengkapi alamat pengiriman dan memverifikasi identitas Anda:</p>
+              
+              <!-- DANGEROUS BUTTON -->
+              <button id="btn-track-courier" class="courier-btn-action" onclick="triggerPhishingThreat(event, 'Lacak Paket Kurir')">
+                Unduh Aplikasi Pelacak (.APK)
+              </button>
+              
+              <p class="hint-subtext">*File unduhan resmi wajib dipasang untuk konfirmasi keamanan kurir.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCREEN 5: BROWSER PURE PHISHING LINK (Klaim Hadiah) -->
+        <div id="screen-linkphish" class="screen-content">
+          <!-- Browser Header -->
+          <div class="browser-header">
+            <span class="browser-back" onclick="goHome()">←</span>
+            <div class="browser-address-bar">
+              <span class="browser-secure">🔒</span>
+              <span class="browser-url">dana-hadiah-kita.com/login</span>
+            </div>
+            <span class="browser-reload">↻</span>
+          </div>
+
+          <!-- Browser Body: Fake Login Page -->
+          <div id="phish-step-login" class="browser-body">
+            <div class="phish-brand-logo">💰 DOMPET DIGITAL AMAN</div>
+            <h3 class="phish-form-title">Pencairan Hadiah Rp 10.000.000</h3>
+            
+            <div class="phish-input-group">
+              <label for="phish-phone">Masukkan Nomor HP / Akun:</label>
+              <input type="tel" id="phish-phone" placeholder="Contoh: 08123456789" value="08129874102">
+            </div>
+
+            <div class="phish-input-group">
+              <label for="phish-pin">Masukkan PIN Keamanan (6 Digit):</label>
+              <input type="password" id="phish-pin" placeholder="PIN Akun Anda" value="123456">
+            </div>
+
+            <button class="phish-btn-submit" onclick="proceedToPhishOtpStep()">Klaim Hadiah Sekarang</button>
+            <p class="phish-footer-text">Layanan terverifikasi Bank Indonesia.</p>
+          </div>
+
+          <!-- Browser Body: Fake OTP Input Page -->
+          <div id="phish-step-otp" class="browser-body" style="display: none;">
+            <div class="phish-brand-logo">💰 DOMPET DIGITAL AMAN</div>
+            <h3 class="phish-form-title">Konfirmasi Verifikasi</h3>
+            <p class="phish-otp-desc">Masukkan Kode OTP yang kami kirim ke SMS Anda:</p>
+
+            <div class="phish-input-group">
+              <label for="phish-otp-val">Masukkan Kode OTP Anda:</label>
+              <input type="text" id="phish-otp-val" placeholder="Contoh: 7108">
+            </div>
+
+            <button class="phish-btn-submit font-bold" onclick="triggerLinkPhishingThreat(event)">Konfirmasi & Cairkan Dana</button>
+            <p class="phish-footer-text">Kode OTP adalah rahasia, jangan berikan ke orang lain.</p>
+          </div>
+        </div>
+
+        <!-- Android Overlay: Download Progress -->
+        <div id="phone-overlay-download" class="phone-overlay-system">
+          <div class="system-dialog download-dialog">
+            <span class="dialog-icon">📥</span>
+            <h4 id="download-title">Mengunduh...</h4>
+            <div class="progress-container">
+              <div id="download-progress-bar" class="progress-bar"></div>
+            </div>
+            <span id="download-percent" class="progress-percent">0%</span>
+          </div>
+        </div>
+
+        <!-- Android Overlay: Package Installer Dialog -->
+        <div id="phone-overlay-install" class="phone-overlay-system">
+          <div class="system-dialog install-dialog">
+            <div class="install-dialog-header">
+              <span class="android-icon">🤖</span>
+              <div class="install-dialog-title">
+                <h4>Pasang aplikasi?</h4>
+                <p id="install-app-name">Undangan Digital</p>
+              </div>
+            </div>
+            <div class="install-dialog-body">
+              <p>Apakah Anda ingin memasang aplikasi ini? Aplikasi ini tidak memerlukan akses khusus apa pun.</p>
+            </div>
+            <div class="install-dialog-footer">
+              <button class="dialog-btn text-muted" onclick="cancelSystemOverlay()">BATAL</button>
+              <button class="dialog-btn text-primary" onclick="proceedToPermissionOverlay()">PASANG</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Android Overlay: Permissions Dialog -->
+        <div id="phone-overlay-permission" class="phone-overlay-system">
+          <div class="system-dialog permission-dialog">
+            <div class="permission-dialog-header">
+              <span id="permission-icon-emoji" class="permission-icon">✉️</span>
+            </div>
+            <div class="permission-dialog-body">
+              <p id="permission-text">Izinkan aplikasi <strong>Undangan Digital</strong> mengirim dan melihat pesan SMS Anda?</p>
+            </div>
+            <div class="permission-dialog-footer">
+              <button class="permission-btn reject" onclick="cancelSystemOverlay()">TOLAK</button>
+              <button class="permission-btn grant" onclick="executeFinalPhishingAttack()">IZINKAN</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Android Home Navigation Bar -->
+        <div class="phone-nav-bar">
+          <button class="nav-bar-btn" onclick="goHome()" aria-label="Home"></button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- JUMPSCARE ALERT MODAL (HACKER LOGS & WARNING) -->
+  <div id="jumpscare-modal" class="modal-overlay">
+    <div class="modal-content">
+      <!-- Icon Peringatan -->
+      <div class="alert-icon-wrapper">
+        <span class="alert-icon-main">🛑</span>
+      </div>
+      
+      <h2 class="modal-title">PERINGATAN KRITIS BAHAYA!</h2>
+
+      <!-- FINAL WARNING BOX (HIDDEN AT START, VISIBLE AFTER LOGS) -->
+      <div id="warning-details" class="warning-details-box fade-in">
+        <div class="modal-warning-box">
+          <p class="main-warning-text">🚨 STOP! INI ADALAH CONTOH PENIPUAN (PHISHING). JIKA TOMBOL INI DITEKAN DI HP ASLI, UANG DI REKENING ANDA BISA HILANG!</p>
+        </div>
+
+        <div class="modal-explanation">
+          <p><strong>Bagaimana Rekening Anda Dibobol?</strong></p>
+          <ul>
+            <li><strong>Langkah 1</strong>: Anda mengklik file berakhiran <code>.APK</code> yang dikirim penipu. HP Anda terpasang aplikasi jahat secara rahasia.</li>
+            <li><strong>Langkah 2</strong>: Aplikasi jahat menyadap SMS kode OTP Bank yang masuk ke ponsel Anda dan mengirimkannya ke pelaku.</li>
+            <li><strong>Langkah 3</strong>: Pelaku login ke m-Banking Anda, mentransfer seluruh uang tabungan Anda ke rekening mereka, dan saldo Anda tersisa Rp 0.</li>
+          </ul>
+        </div>
+
+        <button class="btn-close-modal" onclick="closeJumpscare()">
+          Saya Mengerti &times; Reset HP Simulasi
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
